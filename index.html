@@ -9,7 +9,7 @@
 
 <style>
 
-/* GENERAL */
+/* GENERAL STYLING */
 
 * {
     box-sizing: border-box;
@@ -23,6 +23,8 @@ body {
     font-family: Georgia, serif;
     overflow-x: hidden;
 }
+
+/* HEADER */
 
 header {
     padding: 65px 15px 35px;
@@ -41,6 +43,26 @@ header p {
     color: #98677a;
 }
 
+/* MUSIC BUTTON */
+
+.music-button {
+    background: #d9799d;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin: 15px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.music-button:hover {
+    background: #bd5f84;
+    transform: scale(1.05);
+}
+
 /* FLOATING HEARTS */
 
 .heart {
@@ -55,6 +77,7 @@ header p {
 }
 
 @keyframes floatUp {
+
     0% {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
@@ -68,24 +91,7 @@ header p {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
-}
 
-/* MUSIC BUTTON */
-
-.music-button {
-    background: #d9799d;
-    border: none;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 15px;
-    margin: 15px;
-    transition: background 0.3s ease;
-}
-
-.music-button:hover {
-    background: #bd5f84;
 }
 
 /* GALLERY */
@@ -106,6 +112,8 @@ header p {
     color: #98677a;
     margin-bottom: 40px;
 }
+
+/* PHOTO GRID */
 
 .photo-gallery {
     display: grid;
@@ -140,7 +148,10 @@ header p {
 .polaroid:nth-child(7) { animation-delay: 1.2s; }
 .polaroid:nth-child(8) { animation-delay: 1.4s; }
 
+/* ENTRANCE ANIMATION */
+
 @keyframes appear {
+
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -149,14 +160,17 @@ header p {
     to {
         opacity: 1;
     }
+
 }
+
+/* HOVER EFFECT */
 
 .polaroid:hover {
     transform: rotate(0deg) scale(1.04);
     z-index: 2;
 }
 
-/* DECORATIVE TAPE */
+/* TAPE EFFECT */
 
 .polaroid::before {
     content: "";
@@ -170,7 +184,7 @@ header p {
     z-index: 3;
 }
 
-/* PHOTOS */
+/* PHOTOGRAPHS */
 
 .polaroid img {
     width: 100%;
@@ -219,7 +233,7 @@ footer {
     font-style: italic;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
 
@@ -244,6 +258,7 @@ footer {
     .polaroid:hover {
         transform: rotate(0deg);
     }
+
 }
 
 </style>
@@ -267,13 +282,17 @@ footer {
 
     <p>A little corner of the internet, made just for you.</p>
 
-    <button class="music-button" onclick="toggleMusic()">
-        ♫ Play our song
+    <button
+        class="music-button"
+        id="musicButton"
+        onclick="toggleMusic()"
+        type="button"
+    >
+        ♫ Play
     </button>
 
-    <audio id="birthdayMusic" loop preload="none">
+    <audio id="birthdayMusic" loop preload="auto">
         <source src="birthday.mp3" type="audio/mpeg">
-        Your browser does not support audio.
     </audio>
 
 </header>
@@ -391,8 +410,27 @@ footer {
 <script>
 
 const music = document.getElementById("birthdayMusic");
-const button = document.querySelector(".music-button");
+const button = document.getElementById("musicButton");
 
+// Try to play music automatically when the page opens.
+window.addEventListener("load", async function () {
+
+    try {
+
+        await music.play();
+
+        button.textContent = "♫ Pause";
+
+    } catch (error) {
+
+        // Autoplay may be blocked by the browser.
+        button.textContent = "♫ Play";
+
+    }
+
+});
+
+// Play/pause button.
 async function toggleMusic() {
 
     if (music.paused) {
@@ -401,13 +439,11 @@ async function toggleMusic() {
 
             await music.play();
 
-            button.textContent = "♫ Pause our song";
+            button.textContent = "♫ Pause";
 
         } catch (error) {
 
-            button.textContent = "Music unavailable";
-
-            console.error("Could not play music:", error);
+            button.textContent = "♫ Play";
 
         }
 
@@ -415,7 +451,7 @@ async function toggleMusic() {
 
         music.pause();
 
-        button.textContent = "♫ Play our song";
+        button.textContent = "♫ Play";
 
     }
 
