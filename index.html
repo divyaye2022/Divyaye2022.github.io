@@ -1,39 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Happy Birthday ❤️</title>
+<title>Happy Birthday ❤️</title>
 
-    <style>
-        body {
-            background-color: #ffe6ee;
-            font-family: Georgia, serif;
-            text-align: center;
-            padding: 60px 20px;
-            color: #7a3651;
-        }
+<style>
 
-        h1 {
-            font-size: 42px;
-        }
+/* GENERAL */
 
-        p {
-            font-size: 18px;
-        }
-    </style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #fff0f4;
+    color: #75445a;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 65px 15px 35px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: clamp(34px, 6vw, 55px);
+    color: #b34e77;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 18px;
+    font-style: italic;
+    color: #98677a;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e8a0b8;
+    font-size: 20px;
+    opacity: 0.6;
+    animation: floatUp 9s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MUSIC BUTTON */
+
+.music-button {
+    background: #d9799d;
+    border: none;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 15px;
+    transition: background 0.3s ease;
+}
+
+.music-button:hover {
+    background: #bd5f84;
+}
+
+/* GALLERY */
+
+.memories {
+    padding: 45px 15px 65px;
+    text-align: center;
+}
+
+.memories h2 {
+    font-size: 32px;
+    color: #a64d70;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-style: italic;
+    color: #98677a;
+    margin-bottom: 40px;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 35px;
+    max-width: 850px;
+    margin: auto;
+    align-items: center;
+}
+
+/* POLAROID FRAMES */
+
+.polaroid {
+    position: relative;
+    background: #fffdf9;
+    padding: 13px 13px 22px;
+    box-shadow: 2px 6px 18px rgba(100, 50, 70, 0.17);
+    transform: rotate(-3deg);
+    transition: transform 0.35s ease;
+    animation: appear 1s ease both;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid:nth-child(2) { animation-delay: 0.2s; }
+.polaroid:nth-child(3) { animation-delay: 0.4s; }
+.polaroid:nth-child(4) { animation-delay: 0.6s; }
+.polaroid:nth-child(5) { animation-delay: 0.8s; }
+.polaroid:nth-child(6) { animation-delay: 1s; }
+.polaroid:nth-child(7) { animation-delay: 1.2s; }
+.polaroid:nth-child(8) { animation-delay: 1.4s; }
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 2;
+}
+
+/* DECORATIVE TAPE */
+
+.polaroid::before {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 22px;
+    background: rgba(245, 192, 200, 0.7);
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    z-index: 3;
+}
+
+/* PHOTOS */
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid p {
+    font-size: 15px;
+    font-style: italic;
+    color: #8c5268;
+    margin: 17px 4px 2px;
+    line-height: 1.5;
+}
+
+/* BIRTHDAY LETTER */
+
+.letter-section {
+    padding: 45px 20px 70px;
+}
+
+.letter {
+    background: #fffaf7;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #f2d4dd;
+    box-shadow: 0 5px 20px rgba(100, 50, 70, 0.1);
+    line-height: 1.9;
+    text-align: left;
+    border-radius: 4px;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #b34e77;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #b36d87;
+    font-style: italic;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header {
+        padding-top: 45px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: 1fr;
+        max-width: 310px;
+        gap: 35px;
+    }
+
+    .memories h2 {
+        font-size: 27px;
+    }
+
+    .letter {
+        padding: 23px;
+    }
+
+    .polaroid:hover {
+        transform: rotate(0deg);
+    }
+}
+
+</style>
 </head>
 
 <body>
 
+<!-- FLOATING HEARTS -->
+
+<div class="heart" style="left:10%; animation-delay:0s;">♡</div>
+<div class="heart" style="left:30%; animation-delay:3s;">♥️</div>
+<div class="heart" style="left:60%; animation-delay:1s;">♡</div>
+<div class="heart" style="left:85%; animation-delay:5s;">♥️</div>
+
+
+<!-- BIRTHDAY HEADER -->
+
+<header>
+
     <h1>Happy Birthday ❤️</h1>
 
-    <p>
-        A little website made with love,
-        just for you.
+    <p>A little corner of the internet, made just for you.</p>
+
+    <button class="music-button" onclick="toggleMusic()">
+        ♫ Play our song
+    </button>
+
+    <audio id="birthdayMusic" loop preload="none">
+        <source src="birthday.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+</header>
+
+
+<!-- PHOTO SCRAPBOOK -->
+
+<section class="memories">
+
+    <h2>Our Little Memories ♡</h2>
+
+    <p class="subtitle">
+        Eight photographs, countless reasons to smile.
     </p>
+
+    <div class="photo-gallery">
+
+        <div class="polaroid">
+            <img src="photo1.jpg" alt="Memory 1">
+            <p>My favourite place is wherever you are. ♡</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo2.jpg" alt="Memory 2">
+            <p>Some moments deserve to last forever.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo3.jpg" alt="Memory 3">
+            <p>A little moment, a lifetime of happiness.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo4.jpg" alt="Memory 4">
+            <p>I'd choose this moment all over again. ♡</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo5.jpg" alt="Memory 5">
+            <p>My favourite memories have you in them.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo6.jpg" alt="Memory 6">
+            <p>Even ordinary days feel magical with you.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo7.jpg" alt="Memory 7">
+            <p>If I could pause time, it would be here.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="photo8.jpg" alt="Memory 8">
+            <p>Here's to a million more memories together. ♡</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BIRTHDAY LETTER -->
+
+<section class="letter-section">
+
+    <div class="letter">
+
+        <h2>A Little Letter For You 💌</h2>
+
+        <p>
+            Happy Birthday, my favourite person.
+        </p>
+
+        <p>
+            I hope today reminds you of how special you are
+            and how much happiness you bring into the lives
+            of the people around you.
+        </p>
+
+        <p>
+            Every little memory, every laugh and every
+            moment together means more to me than words
+            can properly explain.
+        </p>
+
+        <p>
+            I hope this new year brings you everything
+            your heart has been wishing for.
+        </p>
+
+        <p>
+            Here's to more memories, more laughter and
+            countless beautiful moments together.
+        </p>
+
+        <p>
+            With all my love, ♡
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    Made with love, just for you. ♡
+</footer>
+
+
+<!-- MUSIC SCRIPT -->
+
+<script>
+
+const music = document.getElementById("birthdayMusic");
+const button = document.querySelector(".music-button");
+
+async function toggleMusic() {
+
+    if (music.paused) {
+
+        try {
+
+            await music.play();
+
+            button.textContent = "♫ Pause our song";
+
+        } catch (error) {
+
+            button.textContent = "Music unavailable";
+
+            console.error("Could not play music:", error);
+
+        }
+
+    } else {
+
+        music.pause();
+
+        button.textContent = "♫ Play our song";
+
+    }
+
+}
+
+</script>
 
 </body>
 </html>
