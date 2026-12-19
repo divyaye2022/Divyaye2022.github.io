@@ -1,33 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Happy Birthday ❤️</title>
 
 <style>
-
-/* GENERAL STYLING */
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 0;
     background: #fff0f4;
     color: #75445a;
     font-family: Georgia, serif;
     overflow-x: hidden;
 }
 
-/* HEADER */
-
 header {
-    padding: 65px 15px 35px;
+    padding: 65px 15px 25px;
     text-align: center;
 }
 
@@ -43,24 +36,76 @@ header p {
     color: #98677a;
 }
 
-/* MUSIC BUTTON */
+/* SCIENCE DECORATIONS */
 
-.music-button {
-    background: #d9799d;
-    border: none;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: Georgia, serif;
-    font-size: 15px;
-    margin: 15px;
-    transition: background 0.3s ease, transform 0.3s ease;
+.science {
+    position: fixed;
+    top: 50%;
+    width: 125px;
+    height: 250px;
+    transform: translateY(-50%);
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 0;
 }
 
-.music-button:hover {
-    background: #bd5f84;
-    transform: scale(1.05);
+.dna {
+    left: 12px;
+}
+
+.atom {
+    right: 12px;
+}
+
+.science svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.dna-line {
+    fill: none;
+    stroke: #cf7197;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 7 5;
+    animation: dnaMove 4s linear infinite;
+}
+
+.dna-rung {
+    stroke: #e5a0b9;
+    stroke-width: 2;
+}
+
+.atom-orbit {
+    fill: none;
+    stroke: #c77b9b;
+    stroke-width: 2.5;
+}
+
+.electron {
+    fill: #b34e77;
+}
+
+.nucleus {
+    fill: #d9799d;
+}
+
+@keyframes dnaMove {
+    to {
+        stroke-dashoffset: -40;
+    }
+}
+
+@keyframes atomSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.atom-spin {
+    transform-origin: 100px 100px;
+    animation: atomSpin 12s linear infinite;
 }
 
 /* FLOATING HEARTS */
@@ -77,9 +122,8 @@ header p {
 }
 
 @keyframes floatUp {
-
     0% {
-        transform: translateY(0) rotate(0deg);
+        transform: translateY(0) rotate(0);
         opacity: 0;
     }
 
@@ -91,20 +135,168 @@ header p {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
-
 }
 
-/* GALLERY */
+/* LETTER SECTION */
+
+.letter-section {
+    padding: 35px 20px 65px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.letter-section h2 {
+    color: #a64d70;
+    font-size: 29px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 270px;
+    height: 175px;
+    margin: 45px auto;
+    background: #e9a4b9;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(100,50,70,.18);
+    transition: transform .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-7px);
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f4c1d0;
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+    z-index: 2;
+    transition: transform .6s;
+    transform-origin: top;
+}
+
+.envelope:after {
+    content: "♥";
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #b34e77;
+    color: white;
+    width: 43px;
+    height: 43px;
+    line-height: 43px;
+    border-radius: 50%;
+    font-size: 22px;
+    z-index: 3;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+    opacity: 0;
+}
+
+.envelope.open:after {
+    opacity: 0;
+}
+
+.envelope-text {
+    position: absolute;
+    width: 100%;
+    bottom: 15px;
+    left: 0;
+    color: #fff;
+    font-size: 14px;
+    z-index: 1;
+}
+
+.click-hint {
+    font-style: italic;
+    color: #98677a;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .5;
+    }
+}
+
+/* BIRTHDAY LETTER */
+
+.letter {
+    display: none;
+    background: #fffaf7;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px;
+    border: 1px solid #f2d4dd;
+    box-shadow: 0 5px 20px rgba(100,50,70,.1);
+    line-height: 1.9;
+    text-align: left;
+    border-radius: 5px;
+}
+
+.letter.show {
+    display: block;
+    animation: reveal .9s ease both;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #b34e77;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MUSIC BUTTON */
+
+.music-button {
+    background: #d9799d;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin: 15px;
+}
+
+/* PHOTO GALLERY */
 
 .memories {
+    display: none;
     padding: 45px 15px 65px;
     text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.memories.show {
+    display: block;
+    animation: reveal 1s ease both;
 }
 
 .memories h2 {
     font-size: 32px;
     color: #a64d70;
-    margin-bottom: 10px;
 }
 
 .subtitle {
@@ -113,83 +305,57 @@ header p {
     margin-bottom: 40px;
 }
 
-/* PHOTO GRID */
-
 .photo-gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 45px 35px;
     max-width: 850px;
     margin: auto;
-    align-items: center;
+    align-items: start;
 }
 
 /* POLAROID FRAMES */
 
 .polaroid {
-    position: relative;
     background: #fffdf9;
     padding: 13px 13px 22px;
-    box-shadow: 2px 6px 18px rgba(100, 50, 70, 0.17);
+    box-shadow: 2px 6px 18px rgba(100,50,70,.17);
     transform: rotate(-3deg);
-    transition: transform 0.35s ease;
-    animation: appear 1s ease both;
+    transition: transform .35s;
+    position: relative;
+    animation: reveal 1s ease both;
+    cursor: pointer;
 }
 
 .polaroid:nth-child(even) {
     transform: rotate(3deg);
 }
 
-.polaroid:nth-child(2) { animation-delay: 0.2s; }
-.polaroid:nth-child(3) { animation-delay: 0.4s; }
-.polaroid:nth-child(4) { animation-delay: 0.6s; }
-.polaroid:nth-child(5) { animation-delay: 0.8s; }
-.polaroid:nth-child(6) { animation-delay: 1s; }
-.polaroid:nth-child(7) { animation-delay: 1.2s; }
-.polaroid:nth-child(8) { animation-delay: 1.4s; }
-
-/* ENTRANCE ANIMATION */
-
-@keyframes appear {
-
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-    }
-
-}
-
-/* HOVER EFFECT */
-
 .polaroid:hover {
-    transform: rotate(0deg) scale(1.04);
+    transform: rotate(0) scale(1.04);
     z-index: 2;
 }
 
 /* TAPE EFFECT */
 
-.polaroid::before {
+.polaroid:before {
     content: "";
     position: absolute;
     width: 75px;
     height: 22px;
-    background: rgba(245, 192, 200, 0.7);
+    background: rgba(245,192,200,.7);
     top: -10px;
     left: 50%;
     transform: translateX(-50%) rotate(-4deg);
     z-index: 3;
 }
 
-/* PHOTOGRAPHS */
+/* FULL PHOTOGRAPHS - NO CROPPING */
 
 .polaroid img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     display: block;
 }
 
@@ -201,27 +367,55 @@ header p {
     line-height: 1.5;
 }
 
-/* BIRTHDAY LETTER */
+/* PHOTO POPUP */
 
-.letter-section {
-    padding: 45px 20px 70px;
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(45,20,32,.88);
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
-.letter {
-    background: #fffaf7;
-    max-width: 650px;
-    margin: auto;
-    padding: 35px;
-    border: 1px solid #f2d4dd;
-    box-shadow: 0 5px 20px rgba(100, 50, 70, 0.1);
-    line-height: 1.9;
-    text-align: left;
-    border-radius: 4px;
+.lightbox.show {
+    display: flex;
 }
 
-.letter h2 {
+.lightbox-content {
+    max-width: 90%;
+    max-height: 85vh;
     text-align: center;
-    color: #b34e77;
+    animation: reveal .3s ease;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 10px solid white;
+    border-bottom: 35px solid white;
+    box-shadow: 0 5px 30px #0005;
+}
+
+.lightbox p {
+    color: white;
+    font-style: italic;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    font-size: 38px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 /* FOOTER */
@@ -231,11 +425,13 @@ footer {
     text-align: center;
     color: #b36d87;
     font-style: italic;
+    position: relative;
+    z-index: 2;
 }
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 600px) {
+@media(max-width:600px) {
 
     header {
         padding-top: 45px;
@@ -247,34 +443,92 @@ footer {
         gap: 35px;
     }
 
-    .memories h2 {
-        font-size: 27px;
-    }
-
     .letter {
         padding: 23px;
     }
 
-    .polaroid:hover {
-        transform: rotate(0deg);
+    .memories h2 {
+        font-size: 27px;
     }
 
-}
+    .science {
+        width: 55px;
+        height: 130px;
+        opacity: .35;
+    }
 
+    .dna {
+        left: 0;
+    }
+
+    .atom {
+        right: 0;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- DNA: BIOLOGY -->
+
+<div class="science dna">
+<svg viewBox="0 0 100 220">
+
+    <path class="dna-line"
+        d="M15 5 C85 35 15 75 85 110 S15 180 85 215"/>
+
+    <path class="dna-line"
+        d="M85 5 C15 35 85 75 15 110 S85 180 15 215"/>
+
+    <g class="dna-rung">
+        <line x1="27" y1="22" x2="73" y2="22"/>
+        <line x1="43" y1="50" x2="57" y2="50"/>
+        <line x1="24" y1="79" x2="76" y2="79"/>
+        <line x1="38" y1="108" x2="62" y2="108"/>
+        <line x1="25" y1="137" x2="75" y2="137"/>
+        <line x1="42" y1="165" x2="58" y2="165"/>
+        <line x1="27" y1="195" x2="73" y2="195"/>
+    </g>
+
+</svg>
+</div>
+
+<!-- ATOM: PHYSICS -->
+
+<div class="science atom">
+<svg viewBox="0 0 200 200">
+
+    <g class="atom-spin">
+
+        <ellipse class="atom-orbit"
+            cx="100" cy="100" rx="75" ry="28"/>
+
+        <ellipse class="atom-orbit"
+            cx="100" cy="100" rx="75" ry="28"
+            transform="rotate(60 100 100)"/>
+
+        <ellipse class="atom-orbit"
+            cx="100" cy="100" rx="75" ry="28"
+            transform="rotate(120 100 100)"/>
+
+        <circle class="electron" cx="175" cy="100" r="6"/>
+
+    </g>
+
+    <circle class="nucleus" cx="100" cy="100" r="11"/>
+
+</svg>
+</div>
+
 <!-- FLOATING HEARTS -->
 
-<div class="heart" style="left:10%; animation-delay:0s;">♡</div>
-<div class="heart" style="left:30%; animation-delay:3s;">♥️</div>
-<div class="heart" style="left:60%; animation-delay:1s;">♡</div>
-<div class="heart" style="left:85%; animation-delay:5s;">♥️</div>
+<div class="heart" style="left:10%">♡</div>
+<div class="heart" style="left:30%;animation-delay:3s">♥</div>
+<div class="heart" style="left:60%;animation-delay:1s">♡</div>
+<div class="heart" style="left:85%;animation-delay:5s">♥</div>
 
-
-<!-- BIRTHDAY HEADER -->
+<!-- HEADER -->
 
 <header>
 
@@ -282,90 +536,35 @@ footer {
 
     <p>A little corner of the internet, made just for you.</p>
 
-    <button
-        class="music-button"
-        id="musicButton"
-        onclick="toggleMusic()"
-        type="button"
-    >
-        ♫ Play
-    </button>
-
-    <audio id="birthdayMusic" loop preload="auto">
-        <source src="birthday.mp3" type="audio/mpeg">
-    </audio>
-
 </header>
 
-
-<!-- PHOTO SCRAPBOOK -->
-
-<section class="memories">
-
-    <h2>Our Little Memories ♡</h2>
-
-    <p class="subtitle">
-        Eight photographs, countless reasons to smile.
-    </p>
-
-    <div class="photo-gallery">
-
-        <div class="polaroid">
-            <img src="photo1.jpg" alt="Memory 1">
-            <p>My favourite place is wherever you are. ♡</p>
-        </div>
-
-        <div class="polaroid">
-            <img src="photo2.jpg" alt="Memory 2">
-            <p>Some moments deserve to last forever.</p>
-        </div>
-
-        <div class="polaroid">
-            <img src="photo3.jpg" alt="Memory 3">
-            <p>A little moment, a lifetime of happiness.</p>
-        </div>
-
-        <div class="polaroid">
-            <img src="photo4.jpg" alt="Memory 4">
-            <p>I'd choose this moment all over again. ♡</p>
-        </div>
-
-        <div class="polaroid">
-            <img src="photo5.jpg" alt="Memory 5">
-            <p>My favourite memories have you in them.</p>
-        </div>
-
-        <div class="polaroid">
-            <img src="photo6.jpg" alt="Memory 6">
-            <p>Even ordinary days feel magical with you.</p>
-        </div>
-
-        <div class="polaroid">
-            <img src="photo7.jpg" alt="Memory 7">
-            <p>If I could pause time, it would be here.</p>
-        </div>
-
-        <div class="polaroid">
-            <img src="photo8.jpg" alt="Memory 8">
-            <p>Here's to a million more memories together. ♡</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- BIRTHDAY LETTER -->
+<!-- ENVELOPE AND LETTER -->
 
 <section class="letter-section">
 
-    <div class="letter">
+    <h2>A Little Surprise For You ♡</h2>
+
+    <button class="envelope"
+        id="envelope"
+        onclick="openLetter()">
+
+        <span class="envelope-text">
+            For my Chutku, Puchku, Muchku ♡
+        </span>
+
+    </button>
+
+    <p class="click-hint" id="hint">
+        Click the little envelope to open your surprise 💌
+    </p>
+
+    <!-- LETTER -->
+
+    <div class="letter" id="letter">
 
         <h2>A Little Letter For You 💌</h2>
 
-        <p>
-            Happy Birthday, my favourite person.
-        </p>
+        <p>Happy Birthday, my favourite person.</p>
 
         <p>
             I hope today reminds you of how special you are
@@ -389,48 +588,184 @@ footer {
             countless beautiful moments together.
         </p>
 
-        <p>
-            With all my love, ♡
+        <p>With all my love, ♡</p>
+
+        <p style="text-align:right">
+            Your favourite Physics person ;)
         </p>
+
+    </div>
+
+    <!-- MUSIC BUTTON -->
+
+    <button class="music-button"
+        id="musicButton"
+        onclick="toggleMusic()"
+        style="display:none">
+
+        ♫ Pause Music
+
+    </button>
+
+    <audio id="birthdayMusic" loop>
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+
+<section class="memories" id="memories">
+
+    <h2>Our Little Memories ♡</h2>
+
+    <p class="subtitle">
+        Eight photographs, countless reasons to smile.
+    </p>
+
+    <div class="photo-gallery">
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo1.jpg" alt="Memory 1">
+            <p>My favourite place is wherever you are. ♡</p>
+        </div>
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo2.jpg" alt="Memory 2">
+            <p>Some moments deserve to last forever.</p>
+        </div>
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo3.jpg" alt="Memory 3">
+            <p>A little moment, a lifetime of happiness.</p>
+        </div>
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo4.jpg" alt="Memory 4">
+            <p>I'd choose this moment all over again. ♡</p>
+        </div>
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo5.jpg" alt="Memory 5">
+            <p>My favourite memories have you in them.</p>
+        </div>
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo6.jpg" alt="Memory 6">
+            <p>Even ordinary days feel magical with you.</p>
+        </div>
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo7.jpg" alt="Memory 7">
+            <p>If I could pause time, it would be here.</p>
+        </div>
+
+        <div class="polaroid" onclick="showPhoto(this)">
+            <img src="photo8.jpg" alt="Memory 8">
+            <p>Here's to a million more memories together. ♡</p>
+        </div>
 
     </div>
 
 </section>
 
+<!-- PHOTO POPUP -->
+
+<div class="lightbox"
+    id="lightbox"
+    onclick="closePhoto()">
+
+    <button class="close"
+        aria-label="Close"
+        onclick="closePhoto()">
+
+        ×
+
+    </button>
+
+    <div class="lightbox-content">
+
+        <img id="largePhoto" src="" alt="Our memory">
+
+        <p id="photoCaption"></p>
+
+    </div>
+
+</div>
 
 <!-- FOOTER -->
 
 <footer>
+
     Made with love, just for you. ♡
+
+    <br>
+
+    A little Biology, a little Physics, and a whole lot of love.
+
 </footer>
 
-
-<!-- MUSIC SCRIPT -->
+<!-- JAVASCRIPT -->
 
 <script>
 
 const music = document.getElementById("birthdayMusic");
-const button = document.getElementById("musicButton");
 
-// Try to play music automatically when the page opens.
-window.addEventListener("load", async function () {
+const musicButton = document.getElementById("musicButton");
+
+let opened = false;
+
+
+// OPEN LETTER AND START MUSIC
+
+async function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("envelope").classList.add("open");
+
+    document.getElementById("hint").style.display = "none";
+
+    setTimeout(() => {
+
+        document.getElementById("letter").classList.add("show");
+
+    }, 350);
+
+
+    // Reveal photographs
+
+    setTimeout(() => {
+
+        document.getElementById("memories").classList.add("show");
+
+    }, 900);
+
+
+    musicButton.style.display = "inline-block";
+
+
+    // Music starts only after clicking the envelope
 
     try {
 
         await music.play();
 
-        button.textContent = "♫ Pause";
+        musicButton.textContent = "♫ Pause Music";
 
     } catch (error) {
 
-        // Autoplay may be blocked by the browser.
-        button.textContent = "♫ Play";
+        musicButton.textContent = "♫ Play Music";
 
     }
 
-});
+}
 
-// Play/pause button.
+
+// PLAY / PAUSE MUSIC
+
 async function toggleMusic() {
 
     if (music.paused) {
@@ -439,11 +774,11 @@ async function toggleMusic() {
 
             await music.play();
 
-            button.textContent = "♫ Pause";
+            musicButton.textContent = "♫ Pause Music";
 
         } catch (error) {
 
-            button.textContent = "♫ Play";
+            musicButton.textContent = "♫ Play Music";
 
         }
 
@@ -451,11 +786,51 @@ async function toggleMusic() {
 
         music.pause();
 
-        button.textContent = "♫ Play";
+        musicButton.textContent = "♫ Play Music";
 
     }
 
 }
+
+
+// OPEN PHOTO
+
+function showPhoto(element) {
+
+    const img = element.querySelector("img");
+
+    const caption = element.querySelector("p");
+
+    document.getElementById("largePhoto").src = img.src;
+
+    document.getElementById("photoCaption").textContent =
+        caption.textContent;
+
+    document.getElementById("lightbox").classList.add("show");
+
+}
+
+
+// CLOSE PHOTO
+
+function closePhoto() {
+
+    document.getElementById("lightbox").classList.remove("show");
+
+}
+
+
+// ESCAPE KEY CLOSES PHOTO
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closePhoto();
+
+    }
+
+});
 
 </script>
 
